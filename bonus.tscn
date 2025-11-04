@@ -1,0 +1,48 @@
+[gd_scene load_steps=9 format=3 uid="uid://byoqmiovj1lgw"]
+
+[ext_resource type="Script" uid="uid://koxyt7x243y1" path="res://bonus.gd" id="1_pqir0"]
+[ext_resource type="Texture2D" uid="uid://dk3p1se4s22uh" path="res://Assets/Assets/Sprites/Items/Shining/Coin/frame-1.png" id="2_43kgr"]
+[ext_resource type="Texture2D" uid="uid://bpiaujwtjfab8" path="res://Assets/Assets/Sprites/Items/Shining/Coin/frame-2.png" id="3_ki671"]
+[ext_resource type="Texture2D" uid="uid://bmjahtwewvj2o" path="res://Assets/Assets/Sprites/Items/Shining/Coin/frame-3.png" id="4_qdvwf"]
+[ext_resource type="Texture2D" uid="uid://e54dkxcbden2" path="res://Assets/Assets/Sprites/Items/Shining/Coin/frame-4.png" id="5_3scbk"]
+[ext_resource type="Texture2D" uid="uid://q86a1ev3ets5" path="res://Assets/Assets/Sprites/Items/Shining/Coin/frame-5.png" id="6_rlu4i"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3tfny"]
+radius = 167.668
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1dm7k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_43kgr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ki671")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_qdvwf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_3scbk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_rlu4i")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Bonus" type="Area2D"]
+script = ExtResource("1_pqir0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(0.4, 0.4)
+shape = SubResource("CircleShape2D_3tfny")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CollisionShape2D"]
+position = Vector2(-1.49012e-07, -1.49012e-07)
+scale = Vector2(0.668016, 0.665322)
+sprite_frames = SubResource("SpriteFrames_1dm7k")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

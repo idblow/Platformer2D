@@ -1,0 +1,133 @@
+[gd_scene load_steps=13 format=4 uid="uid://co5pfev3sbg01"]
+
+[ext_resource type="Texture2D" uid="uid://btdmxks1rfbee" path="res://Assets/Assets/Sprites/Backgrounds/Cozy Background/Layer1.png" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://bw28l078tp35e" path="res://Assets/Assets/Sprites/Backgrounds/Cozy Background/Layer2.png" id="2_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://ca2q873vvhshw" path="res://Assets/Assets/Sprites/Backgrounds/Cozy Background/Layer3.png" id="3_lquwl"]
+[ext_resource type="Texture2D" uid="uid://b3wlx1ctgik6y" path="res://Assets/Assets/Sprites/Backgrounds/Cozy Background/Tile.png" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://bs1ig0tqglaxm" path="res://player.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://byoqmiovj1lgw" path="res://bonus.tscn" id="6_7mycd"]
+[ext_resource type="Script" uid="uid://dj2ugyux525nt" path="res://ui.gd" id="7_272bh"]
+[ext_resource type="PackedScene" uid="uid://cohv0ybfrr1it" path="res://health.tscn" id="8_5vw27"]
+[ext_resource type="Script" uid="uid://c7n18guwv5tf5" path="res://label_2.gd" id="8_kek77"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
+texture = ExtResource("4_1bvp3")
+texture_region_size = Vector2i(171, 167)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-85.5, -83.5, 85.5, -83.5, 85.5, 83.5, -85.5, 83.5)
+
+[sub_resource type="TileSet" id="TileSet_7mycd"]
+tile_size = Vector2i(171, 167)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_lquwl")
+
+[sub_resource type="LabelSettings" id="LabelSettings_272bh"]
+font_size = 28
+font_color = Color(0.839216, 0.266667, 1, 1)
+outline_size = 1
+outline_color = Color(0.332958, 7.66242e-05, 0.334009, 1)
+
+[node name="Node2D" type="Node2D"]
+position = Vector2(574, 324)
+scale = Vector2(0.374048, 0.426457)
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2(574, 324)
+scale = Vector2(0.374048, 0.426457)
+motion_scale = Vector2(0.1, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+position = Vector2(0, -0.5)
+scale = Vector2(1.0026, 0.999349)
+texture = ExtResource("1_h2yge")
+
+[node name="ParallaxLayer2" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2(574, 324)
+scale = Vector2(0.374048, 0.426457)
+motion_scale = Vector2(0.4, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer2"]
+position = Vector2(-2, -66.0013)
+scale = Vector2(1.0013, 1.08464)
+texture = ExtResource("2_1bvp3")
+
+[node name="ParallaxLayer3" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2(574, 324)
+scale = Vector2(0.374048, 0.426457)
+motion_scale = Vector2(2, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer3"]
+position = Vector2(-4.05649, -97.3134)
+scale = Vector2(0.999963, 0.856438)
+texture = ExtResource("3_lquwl")
+
+[node name="ParallaxLayer4" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2(574, 324)
+scale = Vector2(0.374048, 0.426457)
+motion_scale = Vector2(1, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer4"]
+position = Vector2(-22.0001, 57.5001)
+scale = Vector2(0.988281, 0.923828)
+texture = ExtResource("3_lquwl")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAD3/wIAAAAAAAAAAAD4/wIAAAAAAAAAAAD5/wIAAAAAAAAAAAD6/wIAAAAAAAAAAAD7/wIAAAAAAAAAAAD8/wIAAAAAAAAAAAD9/wIAAAAAAAAAAAD+/wIAAAAAAAAAAAD//wIAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAEAAAAAAAAAAAAIAAAAAAAAAAAAAAAIAP//AAAAAAAAAAAIAP7/AAAAAAAAAAD3/wEAAAAAAAAAAAD3/wAAAAAAAAAAAAD3////AAAAAAAAAAD3//7/AAAAAAAAAAAHAP7/AAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAD/////AAAAAAAAAAD8//7/AAAAAAAAAAD7//7/AAAAAAAAAAD6//7/AAAAAAAAAAD4/wEAAAAAAAAAAAAIAP3/AAAAAAAAAAAGAP7/AAAAAAAAAAD+////AAAAAAAAAAAFAP//AAAAAAAAAAD5////AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_7mycd")
+
+[node name="Player" parent="." instance=ExtResource("5_lquwl")]
+position = Vector2(-524, 104)
+
+[node name="Bonus" parent="." instance=ExtResource("6_7mycd")]
+position = Vector2(-767, -431)
+
+[node name="Bonus2" parent="." instance=ExtResource("6_7mycd")]
+position = Vector2(1283, -419)
+
+[node name="Bonus5" parent="." instance=ExtResource("6_7mycd")]
+position = Vector2(1120, -419)
+
+[node name="Bonus3" parent="." instance=ExtResource("6_7mycd")]
+position = Vector2(-591, -433)
+
+[node name="Bonus4" parent="." instance=ExtResource("6_7mycd")]
+position = Vector2(-940, -433)
+
+[node name="Bonus6" parent="." instance=ExtResource("6_7mycd")]
+position = Vector2(-1456, -425)
+
+[node name="Bonus7" parent="." instance=ExtResource("6_7mycd")]
+position = Vector2(1278, 255)
+
+[node name="Bonus8" parent="." instance=ExtResource("6_7mycd")]
+position = Vector2(1126, 259)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_right = 0.185
+anchor_bottom = 0.09
+offset_right = -0.119995
+offset_bottom = -0.320004
+label_settings = SubResource("LabelSettings_272bh")
+script = ExtResource("7_272bh")
+
+[node name="Label2" type="Label" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_right = 0.185
+anchor_bottom = 0.09
+offset_left = 241.0
+offset_top = 4.0
+offset_right = 240.88
+offset_bottom = 3.68
+label_settings = SubResource("LabelSettings_272bh")
+script = ExtResource("8_kek77")
+
+[node name="Health" parent="." instance=ExtResource("8_5vw27")]
+position = Vector2(1449.01, -588.57)
+
+[node name="Health2" parent="." instance=ExtResource("8_5vw27")]
+position = Vector2(-1117.5, -260.284)

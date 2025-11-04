@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://cohv0ybfrr1it"]
+
+[ext_resource type="Script" uid="uid://mdg37qjj6r74" path="res://health.gd" id="1_bydfv"]
+[ext_resource type="Texture2D" uid="uid://dwrhkjuotqwq3" path="res://Assets/Assets/Sprites/Items/Potions/Health.png" id="1_ledv5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bydfv"]
+radius = 82.0549
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7e838"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ledv5")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Health" type="Area2D"]
+script = ExtResource("1_bydfv")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(2, 0)
+shape = SubResource("CircleShape2D_bydfv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CollisionShape2D2"]
+position = Vector2(3.57628e-07, 10)
+scale = Vector2(0.611538, 0.620773)
+sprite_frames = SubResource("SpriteFrames_7e838")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
